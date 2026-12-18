@@ -1,0 +1,78 @@
+<section class="operations-section" aria-labelledby="operations-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">AKTIVITÄTEN</p>
+      <h2 id="operations-title">Operationen</h2>
+      <p class="section-intro">Deine letzten Handelsaktivitäten auf einen Blick.</p>
+    </div>
+    <span class="operation-count">{{ filteredOperations.length }} Einträge</span>
+  </div>
+
+  <div class="filters" aria-label="Operationen filtern">
+    <label class="filter-field">
+      <span>Symbol</span>
+      <input
+        type="search"
+        [(ngModel)]="symbolFilter"
+        placeholder="z. B. AAPL"
+        aria-label="Nach Symbol filtern"
+      />
+    </label>
+
+    <label class="filter-field">
+      <span>Seite</span>
+      <select [(ngModel)]="sideFilter" aria-label="Nach Kauf oder Verkauf filtern">
+        <option value="ALL">Alle Seiten</option>
+        <option value="BUY">Kauf</option>
+        <option value="SELL">Verkauf</option>
+      </select>
+    </label>
+
+    @if (symbolFilter || sideFilter !== 'ALL') {
+      <button class="reset-button" type="button" (click)="resetFilters()">Filter zurücksetzen</button>
+    }
+  </div>
+
+  @if (filteredOperations.length > 0) {
+    <div class="table-wrapper">
+      <table>
+        <caption class="visually-hidden">Liste der ausgeführten Operationen</caption>
+        <thead>
+          <tr>
+            <th scope="col">Symbol</th>
+            <th scope="col">Seite</th>
+            <th scope="col">Menge</th>
+            <th scope="col">Preis</th>
+            <th scope="col">Zeitpunkt</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (operation of filteredOperations; track operation.id) {
+            <tr>
+              <td class="symbol-cell">{{ operation.symbol }}</td>
+              <td>
+                <span class="side-badge" [class.sell]="operation.side === 'SELL'">
+                  <span aria-hidden="true">{{ operation.side === 'BUY' ? '+' : '-' }}</span>
+                  {{ formatSide(operation.side) }}
+                </span>
+              </td>
+              <td>{{ operation.quantity | number: '1.0-4' }}</td>
+              <td>{{ operation.price | currency: 'EUR': 'symbol': '1.2-2' }}</td>
+              <td>
+                <time [attr.datetime]="operation.timestamp">
+                  {{ operation.timestamp | date: 'dd.MM.yyyy, HH:mm' }}
+                </time>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">⌕</span>
+      <h3>Keine Operationen gefunden</h3>
+      <p>Ändere deine Filter, um weitere Aktivitäten anzuzeigen.</p>
+    </div>
+  }
+</section>
