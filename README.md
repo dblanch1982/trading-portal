@@ -41,3 +41,28 @@ es in der GitHub Container Registry als `ghcr.io/<owner>/<repository>:latest`
 und mit einem unveränderlichen Commit-Tag (`sha-<commit>`). Zum Abruf des Images
 muss das GitHub-Paket gegebenenfalls in den Paket-Einstellungen auf öffentlich
 gestellt werden.
+
+### Lokal mit Docker Compose starten
+
+```bash
+docker compose up -d --build
+```
+
+Die Anwendung ist auf dem Docker-Host unter `http://localhost:8080` erreichbar.
+Von einem anderen Gerät aus kann stattdessen die IP-Adresse oder der Hostname
+des Docker-Hosts verwendet werden, sofern Port 8080 erreichbar ist. Die Adresse
+`0.0.0.0` bezeichnet alle Netzwerkinterfaces für die Bindung und ist keine
+Browseradresse.
+
+Das Image verwendet die `nginx.conf` des Projekts und lauscht im Container auf
+Port 5000. Compose leitet Host-Port 8080 auf Container-Port 5000 weiter. Nach
+Änderungen an der Konfiguration muss das Image neu gebaut und der Container
+neu erstellt werden, wie im obigen Compose-Befehl.
+
+Für einen direkten Start ohne Compose das Image neu bauen und den Port genauso
+zuordnen:
+
+```bash
+docker build -t trading-portal:latest .
+docker run --rm -p 8080:5000 trading-portal:latest
+```
