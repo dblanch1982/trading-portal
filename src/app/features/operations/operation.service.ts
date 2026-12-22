@@ -51,4 +51,22 @@ export class OperationService {
   getOperations(): OperationDto[] {
     return this.mockOperations.map((operation) => ({ ...operation }));
   }
+
+  addOperation(operation: Omit<OperationDto, 'id'>): OperationDto {
+    const newOperation: OperationDto = {
+      ...operation,
+      id: crypto.randomUUID()
+    };
+
+    this.mockOperations.push(newOperation);
+    return { ...newOperation };
+  }
+
+  deleteOperation(id: string): void {
+    const operationIndex = this.mockOperations.findIndex((operation) => operation.id === id);
+
+    if (operationIndex >= 0) {
+      this.mockOperations.splice(operationIndex, 1);
+    }
+  }
 }

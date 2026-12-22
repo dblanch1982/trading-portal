@@ -9,6 +9,12 @@
   justify-content: space-between;
 }
 
+.heading-actions {
+  align-items: center;
+  display: flex;
+  gap: 18px;
+}
+
 .eyebrow {
   color: #138b69;
   font-size: 12px;
@@ -36,6 +42,25 @@ h2 {
   white-space: nowrap;
 }
 
+.add-button,
+.submit-button {
+  background: #138b69;
+  border: 0;
+  border-radius: 7px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 38px;
+  padding: 0 14px;
+}
+
+.add-button:hover,
+.submit-button:hover {
+  background: #0e7659;
+}
+
 .filters {
   align-items: flex-end;
   background: #fff;
@@ -45,6 +70,21 @@ h2 {
   gap: 14px;
   margin-top: 24px;
   padding: 16px;
+}
+
+.operation-form {
+  align-items: flex-end;
+  background: #f7faf9;
+  border: 1px solid #dceee7;
+  border-radius: 12px;
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 16px;
+}
+
+.operation-form .filter-field {
+  min-width: 130px;
 }
 
 .filter-field {
@@ -105,6 +145,21 @@ th,
 td {
   padding: 17px 20px;
   text-align: left;
+}
+
+.action-cell {
+  text-align: right;
+}
+
+.delete-button {
+  background: transparent;
+  border: 0;
+  color: #c4544c;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 0 6px 8px;
 }
 
 th {
@@ -209,6 +264,21 @@ time {
   .filters {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .heading-actions {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .operation-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .operation-form .filter-field {
+    min-width: 0;
   }
 
   .filter-field {

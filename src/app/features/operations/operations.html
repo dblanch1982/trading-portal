@@ -5,15 +5,46 @@
       <h2 id="operations-title">Operationen</h2>
       <p class="section-intro">Deine letzten Handelsaktivitäten auf einen Blick.</p>
     </div>
-    <span class="operation-count">{{ filteredOperations.length }} Einträge</span>
+    <div class="heading-actions">
+      <span class="operation-count">{{ filteredOperations.length }} Einträge</span>
+      <button class="add-button" type="button" (click)="toggleAddForm()">
+        {{ showAddForm ? 'Formular schließen' : 'Operation hinzufügen' }}
+      </button>
+    </div>
   </div>
+
+  @if (showAddForm) {
+    <form class="operation-form" [formGroup]="operationForm" (ngSubmit)="addOperation()">
+      <label class="filter-field">
+        <span>Symbol</span>
+        <input formControlName="symbol" type="text" placeholder="z. B. AAPL" />
+      </label>
+      <label class="filter-field">
+        <span>Seite</span>
+        <select formControlName="side">
+          <option value="BUY">Kauf</option>
+          <option value="SELL">Verkauf</option>
+        </select>
+      </label>
+      <label class="filter-field">
+        <span>Menge</span>
+        <input formControlName="quantity" type="number" min="0.0001" step="0.0001" />
+      </label>
+      <label class="filter-field">
+        <span>Preis</span>
+        <input formControlName="price" type="number" min="0.01" step="0.01" />
+      </label>
+      <button class="submit-button" type="submit">Operation speichern</button>
+    </form>
+  }
 
   <div class="filters" aria-label="Operationen filtern">
     <label class="filter-field">
       <span>Symbol</span>
       <input
         type="search"
-        [(ngModel)]="symbolFilter"
+        [value]="symbolFilter"
+        (input)="updateSymbolFilter($event)"
         placeholder="z. B. AAPL"
         aria-label="Nach Symbol filtern"
       />
@@ -21,7 +52,7 @@
 
     <label class="filter-field">
       <span>Seite</span>
-      <select [(ngModel)]="sideFilter" aria-label="Nach Kauf oder Verkauf filtern">
+      <select [value]="sideFilter" (change)="updateSideFilter($event)" aria-label="Nach Kauf oder Verkauf filtern">
         <option value="ALL">Alle Seiten</option>
         <option value="BUY">Kauf</option>
         <option value="SELL">Verkauf</option>
@@ -44,6 +75,7 @@
             <th scope="col">Menge</th>
             <th scope="col">Preis</th>
             <th scope="col">Zeitpunkt</th>
+            <th scope="col"><span class="visually-hidden">Aktionen</span></th>
           </tr>
         </thead>
         <tbody>
@@ -62,6 +94,16 @@
                 <time [attr.datetime]="operation.timestamp">
                   {{ operation.timestamp | date: 'dd.MM.yyyy, HH:mm' }}
                 </time>
+              </td>
+              <td class="action-cell">
+                <button
+                  class="delete-button"
+                  type="button"
+                  (click)="deleteOperation(operation.id)"
+                  [attr.aria-label]="operation.symbol + ' löschen'"
+                >
+                  Löschen
+                </button>
               </td>
             </tr>
           }
