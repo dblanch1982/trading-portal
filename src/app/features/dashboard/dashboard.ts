@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Operations } from '../operations/operations';
-import { Portfolio } from '../portafolio/portfolio';
+import { OperationService } from '../operations/operation.service';
+import { Portfolio, TradeRequest } from '../portafolio/portfolio';
 
 @Component({
   selector: 'app-dashboard',
@@ -10,9 +11,15 @@ import { Portfolio } from '../portafolio/portfolio';
   styleUrl: './dashboard.css'
 })
 export class Dashboard {
+  private readonly operationService = inject(OperationService);
   readonly activeSection = signal<'portfolio' | 'operations'>('portfolio');
 
   showSection(section: 'portfolio' | 'operations'): void {
     this.activeSection.set(section);
+  }
+
+  openTradeForm(request: TradeRequest): void {
+    this.operationService.prepareOrder(request.symbol, request.side);
+    this.showSection('operations');
   }
 }

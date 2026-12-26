@@ -26,6 +26,14 @@ export class Operations {
     price: [0, [Validators.required, Validators.min(0.01)]]
   });
 
+  constructor() {
+    const orderDraft = this.operationService.consumeOrderDraft();
+    if (orderDraft) {
+      this.operationForm.patchValue(orderDraft);
+      this.showAddForm = true;
+    }
+  }
+
   get filteredOperations(): OperationDto[] {
     const symbol = this.symbolFilter.trim().toUpperCase();
 

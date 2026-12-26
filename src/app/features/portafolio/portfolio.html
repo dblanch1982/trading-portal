@@ -21,6 +21,7 @@
             <th scope="col">Menge</th>
             <th scope="col">Durchschnittlicher Preis</th>
             <th scope="col">Investierter Wert</th>
+            <th scope="col"><span class="visually-hidden">Aktionen</span></th>
           </tr>
         </thead>
         <tbody>
@@ -30,6 +31,14 @@
               <td>{{ position.quantity | number: '1.0-4' }}</td>
               <td>{{ position.averagePrice | currency: 'EUR': 'symbol': '1.2-2' }}</td>
               <td>{{ position.investedValue | currency: 'EUR': 'symbol': '1.2-2' }}</td>
+              <td class="action-cell">
+                <button type="button" class="trade-button" (click)="requestTrade(position.symbol, 'BUY')">
+                  Kaufen
+                </button>
+                <button type="button" class="trade-button sell" (click)="requestTrade(position.symbol, 'SELL')">
+                  Verkaufen
+                </button>
+              </td>
             </tr>
           }
         </tbody>

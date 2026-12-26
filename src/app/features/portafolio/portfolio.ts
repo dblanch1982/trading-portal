@@ -1,12 +1,18 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, output } from '@angular/core';
 import { OperationService } from '../operations/operation.service';
+import { OrderSide } from '../operations/models/operation';
 
 interface PortfolioPosition {
   symbol: string;
   quantity: number;
   investedValue: number;
   averagePrice: number;
+}
+
+export interface TradeRequest {
+  symbol: string;
+  side: OrderSide;
 }
 
 @Component({
@@ -18,6 +24,7 @@ interface PortfolioPosition {
 })
 export class Portfolio {
   private readonly operationService = inject(OperationService);
+  readonly tradeRequested = output<TradeRequest>();
 
   readonly positions = computed<PortfolioPosition[]>(() => {
     const positions = new Map<string, { quantity: number; investedValue: number }>();
@@ -44,4 +51,8 @@ export class Portfolio {
   readonly totalInvestedValue = computed(() =>
     this.positions().reduce((total, position) => total + position.investedValue, 0)
   );
+
+  requestTrade(symbol: string, side: OrderSide): void {
+    this.tradeRequested.emit({ symbol, side });
+  }
 }

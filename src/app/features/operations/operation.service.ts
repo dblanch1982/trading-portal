@@ -1,10 +1,11 @@
 import { Injectable, signal } from '@angular/core';
-import { OperationDto } from './models/operation';
+import { OperationDto, OrderSide } from './models/operation';
 
 @Injectable({
   providedIn: 'root'
 })
 export class OperationService {
+  private readonly orderDraftState = signal<{ symbol: string; side: OrderSide } | null>(null);
   private readonly operationsState = signal<OperationDto[]>([
     {
       id: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
@@ -49,6 +50,16 @@ export class OperationService {
   ]);
 
   readonly operations = this.operationsState.asReadonly();
+
+  prepareOrder(symbol: string, side: OrderSide): void {
+    this.orderDraftState.set({ symbol, side });
+  }
+
+  consumeOrderDraft(): { symbol: string; side: OrderSide } | null {
+    const draft = this.orderDraftState();
+    this.orderDraftState.set(null);
+    return draft;
+  }
 
   addOperation(operation: Omit<OperationDto, 'id'>): void {
     const newOperation: OperationDto = {

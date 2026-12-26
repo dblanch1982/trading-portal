@@ -18,7 +18,7 @@
 </nav>
 
 @if (activeSection() === 'portfolio') {
-  <app-wallet />
+  <app-wallet (tradeRequested)="openTradeForm($event)" />
 } @else {
   <app-operations />
 }
