@@ -1,31 +1,24 @@
-<section class="welcome">
-  <p class="eyebrow">TRADING PORTAL</p>
-  <h1>Dein Markt. Dein Überblick.</h1>
-  <p class="intro">
-    Das Grundgerüst steht. Hier entsteht dein persönliches Dashboard für
-    Märkte, Watchlists und Portfolio.
-  </p>
-</section>
+<nav class="dashboard-menu" aria-label="Dashboard-Menü">
+  <button
+    type="button"
+    [class.active]="activeSection() === 'portfolio'"
+    [attr.aria-current]="activeSection() === 'portfolio' ? 'page' : null"
+    (click)="showSection('portfolio')"
+  >
+    Portfolio
+  </button>
+  <button
+    type="button"
+    [class.active]="activeSection() === 'operations'"
+    [attr.aria-current]="activeSection() === 'operations' ? 'page' : null"
+    (click)="showSection('operations')"
+  >
+    Operationen
+  </button>
+</nav>
 
-<app-operations />
-
-<section class="overview" aria-label="Dashboard-Bereiche">
-  <article class="overview-card">
-    <span class="card-icon" aria-hidden="true">↗</span>
-    <h2>Märkte</h2>
-    <p>Marktdaten und Entwicklungen an einem Ort.</p>
-    <span class="coming-soon">Demnächst verfügbar</span>
-  </article>
-  <article class="overview-card">
-    <span class="card-icon" aria-hidden="true">☆</span>
-    <h2>Watchlist</h2>
-    <p>Behalte interessante Werte im Blick.</p>
-    <span class="coming-soon">Demnächst verfügbar</span>
-  </article>
-  <article class="overview-card">
-    <span class="card-icon" aria-hidden="true">▤</span>
-    <h2>Portfolio</h2>
-    <p>Eine zentrale Übersicht deiner Positionen.</p>
-    <span class="coming-soon">Demnächst verfügbar</span>
-  </article>
-</section>
+@if (activeSection() === 'portfolio') {
+  <app-wallet />
+} @else {
+  <app-operations />
+}

@@ -17,6 +17,18 @@ npm start
 
 Die Anwendung ist anschließend unter `http://localhost:4200` erreichbar.
 
+Für Registrierung und Wallet-Funktionen muss der Wallet-Dienst unter
+`http://localhost:8080` laufen. Der Angular-Entwicklungsserver leitet
+`/api/auth` und `/wallet` über `proxy.conf.json` an diesen Dienst weiter.
+Wallets werden mit Benutzername und Passwort per HTTP Basic erstellt oder
+anhand ihrer ID abgerufen. Das Backend stellt keine Wallet-Liste bereit.
+
+Bei einer Bereitstellung außerhalb des Entwicklungsservers müssen diese beiden
+Pfade über einen Reverse Proxy an den Wallet-Dienst weitergeleitet werden;
+die mitgelieferte Nginx-Konfiguration stellt nur das Frontend bereit. Für den
+produktiven Betrieb ist HTTPS erforderlich, da HTTP Basic Zugangsdaten bei
+unverschlüsselter Übertragung offenlegt.
+
 ## Projektstruktur
 
 ```text

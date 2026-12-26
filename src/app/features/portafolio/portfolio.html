@@ -1,0 +1,44 @@
+<section class="wallet-section" aria-labelledby="wallet-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">PORTFOLIO</p>
+      <h1 id="wallet-heading">Dein Portfolio</h1>
+      <p class="section-intro">Automatisch aus deinen Operationen berechnet.</p>
+    </div>
+    <div class="portfolio-total">
+      <span>Netto investiert</span>
+      <strong>{{ totalInvestedValue() | currency: 'EUR': 'symbol': '1.2-2' }}</strong>
+    </div>
+  </div>
+
+  @if (positions().length > 0) {
+    <div class="table-wrapper">
+      <table>
+        <caption class="visually-hidden">Aktuelle Portfolio-Positionen</caption>
+        <thead>
+          <tr>
+            <th scope="col">Symbol</th>
+            <th scope="col">Menge</th>
+            <th scope="col">Durchschnittlicher Preis</th>
+            <th scope="col">Investierter Wert</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (position of positions(); track position.symbol) {
+            <tr>
+              <td class="symbol-cell">{{ position.symbol }}</td>
+              <td>{{ position.quantity | number: '1.0-4' }}</td>
+              <td>{{ position.averagePrice | currency: 'EUR': 'symbol': '1.2-2' }}</td>
+              <td>{{ position.investedValue | currency: 'EUR': 'symbol': '1.2-2' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="empty-state">
+      <h2>Keine Positionen vorhanden</h2>
+      <p>Füge eine BUY-Operation hinzu, um dein Portfolio aufzubauen.</p>
+    </div>
+  }
+</section>

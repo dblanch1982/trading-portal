@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { OperationService } from './operation.service';
@@ -11,11 +11,11 @@ import { OperationDto, OrderSide } from './models/operation';
   templateUrl: './operations.html',
   styleUrl: './operations.css'
 })
-export class Operations implements OnInit {
+export class Operations {
   private readonly operationService = inject(OperationService);
   private readonly formBuilder = inject(FormBuilder);
 
-  operations: OperationDto[] = [];
+  readonly operations = this.operationService.operations;
   symbolFilter = '';
   sideFilter: 'ALL' | OrderSide = 'ALL';
   showAddForm = false;
@@ -26,14 +26,10 @@ export class Operations implements OnInit {
     price: [0, [Validators.required, Validators.min(0.01)]]
   });
 
-  ngOnInit(): void {
-    this.operations = this.operationService.getOperations();
-  }
-
   get filteredOperations(): OperationDto[] {
     const symbol = this.symbolFilter.trim().toUpperCase();
 
-    return [...this.operations]
+    return [...this.operations()]
       .filter((operation) => !symbol || operation.symbol.includes(symbol))
       .filter((operation) => this.sideFilter === 'ALL' || operation.side === this.sideFilter)
       .sort((left, right) => Date.parse(right.timestamp) - Date.parse(left.timestamp));
@@ -74,7 +70,7 @@ export class Operations implements OnInit {
     }
 
     const value = this.operationForm.getRawValue();
-    const operation = this.operationService.addOperation({
+    this.operationService.addOperation({
       symbol: value.symbol.trim().toUpperCase(),
       side: value.side,
       quantity: value.quantity,
@@ -82,13 +78,11 @@ export class Operations implements OnInit {
       timestamp: new Date().toISOString()
     });
 
-    this.operations = [...this.operations, operation];
     this.operationForm.reset({ symbol: '', side: 'BUY', quantity: 1, price: 0 });
     this.showAddForm = false;
   }
 
   deleteOperation(id: string): void {
     this.operationService.deleteOperation(id);
-    this.operations = this.operations.filter((operation) => operation.id !== id);
   }
 }

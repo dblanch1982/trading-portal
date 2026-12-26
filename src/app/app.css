@@ -53,6 +53,23 @@
   padding: 5px 11px;
 }
 
+.user-actions {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.logout-button {
+  background: transparent;
+  border: 1px solid #344256;
+  border-radius: 999px;
+  color: #b7c3d2;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 11px;
+}
+
 .main-content {
   margin: 0 auto;
   max-width: 1160px;

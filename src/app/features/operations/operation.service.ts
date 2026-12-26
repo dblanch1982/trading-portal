@@ -1,11 +1,11 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { OperationDto } from './models/operation';
 
 @Injectable({
   providedIn: 'root'
 })
 export class OperationService {
-  private readonly mockOperations: OperationDto[] = [
+  private readonly operationsState = signal<OperationDto[]>([
     {
       id: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
       symbol: 'AAPL',
@@ -46,27 +46,20 @@ export class OperationService {
       price: 227.31,
       timestamp: '2026-12-16T10:41:00Z'
     }
-  ];
+  ]);
 
-  getOperations(): OperationDto[] {
-    return this.mockOperations.map((operation) => ({ ...operation }));
-  }
+  readonly operations = this.operationsState.asReadonly();
 
-  addOperation(operation: Omit<OperationDto, 'id'>): OperationDto {
+  addOperation(operation: Omit<OperationDto, 'id'>): void {
     const newOperation: OperationDto = {
       ...operation,
       id: crypto.randomUUID()
     };
 
-    this.mockOperations.push(newOperation);
-    return { ...newOperation };
+    this.operationsState.update((operations) => [...operations, newOperation]);
   }
 
   deleteOperation(id: string): void {
-    const operationIndex = this.mockOperations.findIndex((operation) => operation.id === id);
-
-    if (operationIndex >= 0) {
-      this.mockOperations.splice(operationIndex, 1);
-    }
+    this.operationsState.update((operations) => operations.filter((operation) => operation.id !== id));
   }
 }

@@ -4,7 +4,14 @@
       <span class="brand-mark" aria-hidden="true">T</span>
       <span>trading<span class="brand-light">portal</span></span>
     </a>
-    <span class="environment">Demo</span>
+    @if (authService.user(); as user) {
+      <div class="user-actions">
+        <span class="environment">{{ user.username }}</span>
+        <button type="button" class="logout-button" (click)="logout()">Abmelden</button>
+      </div>
+    } @else {
+      <span class="environment">Demo</span>
+    }
   </header>
 
   <main class="main-content">
