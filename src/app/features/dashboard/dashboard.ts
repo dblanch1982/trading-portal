@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { Operations } from '../operations/operations';
 import { OperationService } from '../operations/operation.service';
-import { Portfolio, TradeRequest } from '../portafolio/portfolio';
+import { Portfolio, TradeRequest } from '../portfolio/portfolio';
 
 @Component({
   selector: 'app-dashboard',

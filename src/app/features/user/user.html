@@ -13,6 +13,15 @@
     <button type="submit">Anmelden</button>
   </form>
 
+  <p class="register-link">
+    Noch kein Konto?
+    <a routerLink="/register">Jetzt registrieren</a>
+  </p>
+
+  <p class="password-reset-link">
+    <a routerLink="/reset-password">Passwort zurücksetzen</a>
+  </p>
+
   @if (error) {
     <p class="error" role="alert">{{ error }}</p>
   }

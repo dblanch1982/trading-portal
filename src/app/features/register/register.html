@@ -1,0 +1,90 @@
+<section class="register-card" aria-labelledby="register-title">
+  <p class="eyebrow">TRADING PORTAL</p>
+  <h1 id="register-title">Registrieren</h1>
+  <p class="intro">Erstelle dein Konto für das Trading Portal.</p>
+
+  <form [formGroup]="registerForm" (ngSubmit)="register()">
+    <label for="username">Benutzername</label>
+    <input
+      id="username"
+      name="username"
+      type="text"
+      formControlName="username"
+      autocomplete="username"
+      required
+    >
+
+    <label for="password">Passwort</label>
+    <input
+      id="password"
+      name="password"
+      type="password"
+      formControlName="password"
+      autocomplete="new-password"
+      required
+    >
+
+    <label for="firstName">Vorname</label>
+    <input
+      id="firstName"
+      name="firstName"
+      type="text"
+      formControlName="firstName"
+      autocomplete="given-name"
+      required
+    >
+
+
+    <label for="lastName">Nachname</label>
+    <input
+      id="lastName"
+      name="lastName"
+      type="text"
+      formControlName="lastName"
+      autocomplete="family-name"
+      required
+    > 
+
+    <label for="dateOfBirth">Geburtsdatum</label>
+    <input
+      id="dateOfBirth"
+      name="dateOfBirth"
+      type="text"
+      formControlName="dateOfBirth"
+      placeholder="TT.MM.JJJJ"
+      required
+    >
+
+    <label for="email">E-Mail-Adresse</label>
+    <input
+      id="email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      required
+    >
+
+    <label for="phone">Telefonnummer</label>
+    <input
+      id="phone"
+      name="phone"
+      type="tel"
+      formControlName="phone"
+      autocomplete="phone"
+      required
+    >
+
+    <button type="submit">Konto erstellen</button>
+  </form>
+
+    <p class="login-link">
+      Bereits registriert?
+      <a routerLink="/login">Zur Anmeldung</a>
+    </p>
+
+  @if (error) {
+    <p class="error" role="alert">{{ error }}</p>
+  }
+</section>
+
+

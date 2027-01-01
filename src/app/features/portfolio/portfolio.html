@@ -32,6 +32,14 @@
               <td>{{ position.averagePrice | currency: 'EUR': 'symbol': '1.2-2' }}</td>
               <td>{{ position.investedValue | currency: 'EUR': 'symbol': '1.2-2' }}</td>
               <td class="action-cell">
+                <button
+                  type="button"
+                  class="history-button"
+                  [attr.aria-expanded]="selectedSymbol() === position.symbol"
+                  (click)="toggleHistory(position.symbol)"
+                >
+                  {{ selectedSymbol() === position.symbol ? 'Verlauf schließen' : 'Verlauf' }}
+                </button>
                 <button type="button" class="trade-button" (click)="requestTrade(position.symbol, 'BUY')">
                   Kaufen
                 </button>
@@ -40,6 +48,31 @@
                 </button>
               </td>
             </tr>
+            @if (selectedSymbol() === position.symbol) {
+              <tr class="history-panel-row">
+                <td colspan="5">
+                  <section class="history-panel" [attr.aria-label]="'Verlauf für ' + position.symbol">
+                    <div class="history-panel-heading">
+                      <div>
+                        <h3>{{ position.symbol }} Verlauf</h3>
+                        <p>Bestandsentwicklung der letzten zwei Jahre</p>
+                      </div>
+                      <span>BUY / SELL</span>
+                    </div>
+                    <svg
+                      class="history-chart"
+                      viewBox="0 0 220 70"
+                      role="img"
+                      [attr.aria-label]="'Bestandsentwicklung von ' + position.symbol + ' in den letzten zwei Jahren'"
+                    >
+                      <title>{{ position.symbol }}: Bestandsentwicklung der letzten zwei Jahre</title>
+                      <line class="chart-axis" x1="0" y1="58" x2="220" y2="58"></line>
+                      <polyline class="chart-line" [attr.points]="historyPoints(position.symbol)"></polyline>
+                    </svg>
+                  </section>
+                </td>
+              </tr>
+            }
           }
         </tbody>
       </table>
